@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEONTOP – Top Up Diamond Free Fire</title>
+<meta name="claude:search" content="Halaman top up diamond Free Fire bertema cyber gelap dengan neon cyan dan oranye. Pengguna mengisi ID pemain, memilih nominal diamond, memilih metode pembayaran, lalu melihat ringkasan pesanan. Tampilan demo toko top up game.">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06080c;--panel:#0d1219;--line:#1b2a38;--text:#e9f4f7;--muted:#7f95a3;
+  --cyan:#00e5ff;--orange:#ff7a1a;--ok:#39ff88;--on:#031014;
+  --head:'Orbitron','Segoe UI',sans-serif;--body:'Rajdhani','Segoe UI',system-ui,sans-serif;--mono:'Share Tech Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){--bg:#eef5f7;--panel:#fff;--line:#c4d6de;--text:#0a1b24;--muted:#4c6573;--cyan:#007c8f;--orange:#c4520a;--ok:#0a8a43;--on:#fff;color-scheme:light}
+}
+:root[data-theme="light"]{--bg:#eef5f7;--panel:#fff;--line:#c4d6de;--text:#0a1b24;--muted:#4c6573;--cyan:#007c8f;--orange:#c4520a;--ok:#0a8a43;--on:#fff;color-scheme:light}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:500 1.05rem/1.55 var(--body);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 20% 0,transparent 0,var(--bg) 70%),repeating-linear-gradient(0deg,rgba(0,229,255,.03) 0 1px,transparent 1px 3px);z-index:0}
+body>*{position:relative;z-index:1}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.cut{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+
+nav .in{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font:800 1.2rem var(--head);letter-spacing:.06em;text-decoration:none;color:var(--text)}
+.logo b{color:var(--cyan);text-shadow:0 0 12px var(--cyan)}
+.toggle{background:none;border:1px solid var(--line);color:var(--muted);padding:6px 14px;font:600 .85rem var(--body);cursor:pointer}
+.toggle:hover{color:var(--cyan);border-color:var(--cyan)}
+
+.hero{padding:48px 0 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+h1{font:800 clamp(2rem,5.5vw,3.6rem)/1.05 var(--head);margin:0 0 16px;letter-spacing:.01em;animation:glitch 1.1s steps(1) 1}
+h1 em{font-style:normal;color:var(--orange);text-shadow:0 0 18px color-mix(in srgb,var(--orange) 60%,transparent)}
+@keyframes glitch{0%{transform:translate(0)}10%{transform:translate(-3px,1px);text-shadow:3px 0 var(--cyan),-3px 0 var(--orange)}20%{transform:translate(3px,-1px)}30%{transform:translate(0);text-shadow:none}100%{transform:translate(0)}}
+.sub{color:var(--muted);max-width:46ch;margin:0 0 22px}
+.badges{display:flex;gap:10px;flex-wrap:wrap}
+.badges span{border:1px solid var(--line);padding:4px 12px;font:400 .85rem var(--mono);color:var(--cyan)}
+.badges span::before{content:"● ";color:var(--ok)}
+.rig{background:var(--panel);border:1px solid var(--line);padding:18px;font:400 .85rem/1.8 var(--mono);color:var(--muted)}
+.rig b{color:var(--cyan);font-weight:400}.rig i{color:var(--ok);font-style:normal}
+.caret{display:inline-block;width:8px;height:1em;background:var(--orange);vertical-align:-2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.layout{display:grid;grid-template-columns:1fr 340px;gap:24px;padding-bottom:64px;align-items:start}
+.box{background:var(--panel);border:1px solid var(--line);padding:22px;margin-bottom:18px}
+.box h2{font:600 1rem var(--head);letter-spacing:.05em;margin:0 0 4px}
+.box h2 span{display:inline-block;background:var(--cyan);color:var(--on);font:700 .8rem var(--mono);padding:1px 8px;margin-right:10px}
+.hint{color:var(--muted);font-size:.92rem;margin:0 0 14px}
+.fields{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+label{display:block;font:400 .8rem var(--mono);color:var(--muted);margin-bottom:4px}
+input{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:12px 14px;font:500 1.05rem var(--mono);border-radius:0}
+input:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 0 1px var(--cyan),0 0 16px rgba(0,229,255,.25)}
+.err{color:var(--orange);font:400 .85rem var(--mono);min-height:1.3em;margin:6px 0 0}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.opt{display:block;text-align:left;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:14px;cursor:pointer;font:inherit;transition:border-color .15s,box-shadow .15s;width:100%}
+.opt:hover{border-color:var(--cyan)}
+.opt[aria-pressed="true"]{border-color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan),0 0 18px rgba(0,229,255,.2);background:color-mix(in srgb,var(--cyan) 8%,var(--bg))}
+.opt b{display:block;font:700 1.35rem var(--head);color:var(--text)}
+.opt b small{font:600 .72rem var(--body);color:var(--orange);margin-left:5px}
+.opt span{font:400 .9rem var(--mono);color:var(--muted)}
+.opt[aria-pressed="true"] span{color:var(--cyan)}
+.pay{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.pay .opt{padding:12px 14px;font-weight:600}.pay .opt span{display:block;font-size:.78rem}
+
+.sum{position:sticky;top:16px;background:var(--panel);border:1px solid var(--cyan);padding:22px;box-shadow:0 0 28px rgba(0,229,255,.12)}
+.sum h2{font:600 1rem var(--head);margin:0 0 14px;letter-spacing:.05em}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.98rem}
+.row span:first-child{color:var(--muted)}.row b{text-align:right;font-weight:600}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0}
+.total b{font:800 1.5rem var(--head);color:var(--orange)}
+.go{width:100%;background:var(--cyan);color:var(--on);border:0;padding:14px;font:700 1.05rem var(--head);letter-spacing:.06em;cursor:pointer}
+.go:hover{background:var(--text)}
+.note{color:var(--muted);font-size:.85rem;margin:12px 0 0}
+
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-bottom:56px}
+.how div{border-top:2px solid var(--cyan);padding-top:12px}
+.how b{display:block;font:600 .95rem var(--head);margin-bottom:2px}
+.how span{color:var(--muted);font-size:.93rem}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.88rem}
+
+.modal{position:fixed;inset:0;z-index:20;background:rgba(2,6,10,.8);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.dlg{background:var(--panel);border:1px solid var(--ok);max-width:420px;width:100%;padding:28px;box-shadow:0 0 40px rgba(57,255,136,.18)}
+.dlg h3{font:700 1.1rem var(--head);color:var(--ok);margin:0 0 10px}
+.dlg p{margin:0 0 10px;color:var(--muted)}
+.dlg code{display:block;background:var(--bg);border:1px solid var(--line);padding:10px;font:400 .9rem var(--mono);color:var(--cyan);margin-bottom:14px;word-break:break-all}
+
+@media (max-width:860px){
+  .hero,.layout{grid-template-columns:1fr}
+  .sum{position:static}
+  .how{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){.fields{grid-template-columns:1fr}.how{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){h1,.caret{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap in">
+  <a class="logo" href="#">NEON<b>TOP</b></a>
+  <button class="toggle" id="tema" type="button">Ganti tema</button>
+</div></nav>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Top up diamond <em>Free Fire</em> dalam hitungan detik</h1>
+      <p class="sub">Masukkan ID pemain, pilih nominal, bayar. Diamond masuk otomatis ke akunmu, tanpa perlu login.</p>
+      <div class="badges"><span>Proses otomatis</span><span>Buka 24 jam</span><span>Tanpa login</span></div>
+    </div>
+    <div class="rig cut" aria-hidden="true">
+      <div><b>neon@top:~$</b> scan --player</div>
+      <div><i>[ok]</i> koneksi server aman</div>
+      <div><i>[ok]</i> stok diamond tersedia</div>
+      <div><b>neon@top:~$</b> menunggu ID pemain <span class="caret"></span></div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div>
+      <section class="box cut">
+        <h2><span>1</span>Masukkan ID pemain</h2>
+        <p class="hint">ID ada di profil game, di bawah nama karakter.</p>
+        <div class="fields">
+          <div><label for="uid">ID PEMAIN</label><input id="uid" inputmode="numeric" autocomplete="off" placeholder="contoh: 123456789"></div>
+          <div><label for="srv">SERVER (opsional)</label><input id="srv" autocomplete="off" placeholder="-"></div>
+        </div>
+        <p class="err" id="err" role="alert"></p>
+      </section>
+
+      <section class="box cut">
+        <h2><span>2</span>Pilih nominal</h2>
+        <p class="hint">Harga di bawah adalah contoh dan bisa kamu ganti sendiri.</p>
+        <div class="grid" id="nom"></div>
+      </section>
+
+      <section class="box cut">
+        <h2><span>3</span>Pilih metode bayar</h2>
+        <p class="hint">Pembayaran dikonfirmasi otomatis setelah selesai.</p>
+        <div class="grid pay" id="pay"></div>
+      </section>
+    </div>
+
+    <aside class="sum cut" aria-label="Ringkasan pesanan">
+      <h2>Ringkasan pesanan</h2>
+      <div class="row"><span>Game</span><b>Free Fire</b></div>
+      <div class="row"><span>ID pemain</span><b id="sUid">-</b></div>
+      <div class="row"><span>Nominal</span><b id="sNom">Belum dipilih</b></div>
+      <div class="row"><span>Pembayaran</span><b id="sPay">Belum dipilih</b></div>
+      <div class="total"><span>Total</span><b id="sTot">Rp0</b></div>
+      <button class="go" id="go" type="button">BAYAR SEKARANG</button>
+      <p class="note">Dengan membayar, kamu setuju diamond dikirim ke ID yang kamu isi. Periksa ID sebelum membayar.</p>
+    </aside>
+  </div>
+
+  <div class="how">
+    <div><b>Isi ID</b><span>Masukkan ID pemain dengan benar.</span></div>
+    <div><b>Pilih paket</b><span>Tentukan jumlah diamond.</span></div>
+    <div><b>Bayar</b><span>QRIS, e-wallet, atau transfer.</span></div>
+    <div><b>Diamond masuk</b><span>Cek di dalam game.</span></div>
+  </div>
+</main>
+
+<footer><div class="wrap">NEONTOP adalah tampilan contoh. Free Fire adalah merek dagang pemiliknya dan tidak berafiliasi dengan situs ini.</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="dlg cut">
+    <h3 id="mt">Pesanan dibuat</h3>
+    <code id="mc"></code>
+    <p id="md"></p>
+    <p>Ini masih tampilan contoh dan belum terhubung ke payment gateway atau supplier, jadi tidak ada pembayaran yang diproses.</p>
+    <button class="go" id="close" type="button">TUTUP</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var N=[["12 Diamond",2000],["50 Diamond",7000],["70 Diamond",10000],["140 Diamond",20000],["355 Diamond",50000],["720 Diamond",100000],["1.450 Diamond",200000],["Member Mingguan",30000]];
+  var P=[["QRIS","Semua e-wallet"],["DANA","E-wallet"],["OVO","E-wallet"],["GoPay","E-wallet"],["ShopeePay","E-wallet"],["Virtual Account","Transfer bank"]];
+  var st={n:null,p:null},$=function(i){return document.getElementById(i)};
+  function rp(x){return "Rp"+x.toLocaleString("id-ID")}
+  function build(box,list,key){
+    list.forEach(function(it,i){
+      var b=document.createElement("button");b.type="button";b.className="opt";b.setAttribute("aria-pressed","false");
+      b.innerHTML=key==="n"?"<b>"+it[0].replace(" Diamond","")+"<small>"+(it[0].indexOf("Diamond")>-1?"DM":"")+"</small></b><span>"+(it[0].indexOf("Diamond")>-1?rp(it[1]):it[0]+" · "+rp(it[1]))+"</span>":it[0]+"<span>"+it[1]+"</span>";
+      b.addEventListener("click",function(){
+        st[key]=i;[].forEach.call(box.children,function(c){c.setAttribute("aria-pressed","false")});
+        b.setAttribute("aria-pressed","true");render();
+      });
+      box.appendChild(b);
+    });
+  }
+  function render(){
+    $("sUid").textContent=$("uid").value.trim()||"-";
+    $("sNom").textContent=st.n===null?"Belum dipilih":N[st.n][0];
+    $("sPay").textContent=st.p===null?"Belum dipilih":P[st.p][0];
+    $("sTot").textContent=st.n===null?"Rp0":rp(N[st.n][1]);
+  }
+  build($("nom"),N,"n");build($("pay"),P,"p");
+  $("uid").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"");render()});
+  $("go").addEventListener("click",function(){
+    var u=$("uid").value.trim(),e=$("err");e.textContent="";
+    if(u.length<8||u.length>12){e.textContent="ID pemain harus 8 sampai 12 angka.";$("uid").focus();return}
+    if(st.n===null){e.textContent="Pilih nominal diamond dulu.";return}
+    if(st.p===null){e.textContent="Pilih metode pembayaran dulu.";return}
+    $("mc").textContent="NT-"+Date.now().toString(36).toUpperCase();
+    $("md").textContent=N[st.n][0]+" untuk ID "+u+", dibayar lewat "+P[st.p][0]+". Total "+rp(N[st.n][1])+".";
+    $("modal").classList.add("on");$("close").focus();
+  });
+  $("close").addEventListener("click",function(){$("modal").classList.remove("on")});
+  document.addEventListener("keydown",function(ev){if(ev.key==="Escape")$("modal").classList.remove("on")});
+  var r=document.documentElement;
+  try{var s=localStorage.getItem("tema");if(s)r.setAttribute("data-theme",s)}catch(x){}
+  $("tema").addEventListener("click",function(){
+    var c=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"),n=c==="dark"?"light":"dark";
+    r.setAttribute("data-theme",n);try{localStorage.setItem("tema",n)}catch(x){}
+  });
+  render();
+})();
+</script>
+</body>
+</html>
